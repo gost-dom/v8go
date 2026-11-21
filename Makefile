@@ -153,3 +153,23 @@ update-readme:
 .PHONY: test
 test:
 	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go test
+
+reset:
+	# git co backup/auto-updater
+	# git branch -f auto-updater
+	git co backup/rename-module
+	git branch -f rename-module-to-gost
+	git co backup/external-update
+	git branch -f update/external-update
+	git co backup/externals
+	git branch -f support-for-embedded-objects
+	git co backup/developer-docs
+	git branch -f developer-docs
+	git co backup/esm
+	git branch -f update/esm
+	git co backup/handler-support
+	git branch -f update/handler-support
+	git co backup/set-prototypes
+	git branch -f update/set-prototypes
+	git co backup/readme
+	git branch -f readme
