@@ -24,7 +24,7 @@ static Intercepted PropertyCallback(uint32_t index,
   int ctx_ref = local_ctx->GetEmbedderDataV2(1).As<Integer>()->Value();
   m_ctx* ctx = goContext(ctx_ref);
 
-  int callback_ref = info.Data().As<Integer>()->Value();
+  int callback_ref = info.DataV2().As<Integer>()->Value();
 
   m_value* _this = new m_value;
   _this->id = 0;
@@ -69,7 +69,9 @@ v8goPropertyCallbackInfo convertCallback(
 
   v8goPropertyCallbackInfo rtnVal;
   rtnVal.ctx_ref = ctx_ref;
-  rtnVal.cbref = track_value(ctx, info.Data());
+  Local<Data> data = info.DataV2();
+  Local<Value> value = data.As<Value>();
+  rtnVal.cbref = track_value(ctx, value);
   rtnVal.jsThis = track_value(ctx, info.Holder());
   rtnVal.holder = track_value(ctx, info.Holder());
   return rtnVal;
