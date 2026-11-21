@@ -153,6 +153,7 @@ update-readme:
 .PHONY: test
 test:
 	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go test
+	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go vet
 
 reset:
 	# git co backup/auto-updater
