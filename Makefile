@@ -25,7 +25,7 @@ update-all: fetch update-external update-external-support update-handlers update
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
-	git push origin HEAD:master -f
+	# git push origin HEAD:master -f
 
 fetch:
 	git fetch origin
@@ -41,7 +41,7 @@ update-auto-updater:
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
-	git push -f
+	# git push -f
 
 update-module-rename:
 	git co rename-module-to-gost
@@ -53,7 +53,7 @@ update-module-rename:
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
-	git push -f
+	# git push -f
 
 # update-typeof:
 # 	git co value-typeof
@@ -76,7 +76,7 @@ update-external:
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
-	git push -f
+	# git push -f
 
 update-external-support:
 	git co support-for-embedded-objects
@@ -88,7 +88,7 @@ update-external-support:
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
-	git push -f
+	# git push -f
 
 update-developer-docs:
 	git co developer-docs
@@ -100,7 +100,7 @@ update-developer-docs:
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
-	git push -f
+	# git push -f
 
 update-esm:
 	git co update/esm
@@ -124,7 +124,7 @@ update-handlers:
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
-	git push -f
+	# git push -f
 
 update-set-prototypes:
 	git co update/set-prototypes
@@ -136,7 +136,7 @@ update-set-prototypes:
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
-	git push -f
+	# git push -f
 
 update-readme:
 	git co readme
@@ -148,7 +148,7 @@ update-readme:
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
-	git push -f
+	# git push -f
 
 .PHONY: test
 test:
