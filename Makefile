@@ -24,7 +24,7 @@ update-all: fetch update-external update-external-support update-handlers update
 	go generate
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
-	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
+	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go test
 	# git push origin HEAD:master -f
 
 fetch:
@@ -40,7 +40,7 @@ update-auto-updater:
 	go generate
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
-	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
+	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go test
 	# git push -f
 
 update-module-rename:
@@ -52,7 +52,7 @@ update-module-rename:
 	go generate
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
-	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
+	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go test
 	# git push -f
 
 # update-typeof:
@@ -75,7 +75,7 @@ update-external:
 	go generate
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
-	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
+	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go test
 	# git push -f
 
 update-external-support:
@@ -87,7 +87,7 @@ update-external-support:
 	go generate
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
-	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
+	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go test
 	# git push -f
 
 update-developer-docs:
@@ -99,7 +99,7 @@ update-developer-docs:
 	go generate
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
-	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
+	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go test
 	# git push -f
 
 update-esm:
@@ -111,7 +111,7 @@ update-esm:
 	go generate
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
-	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
+	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go test
 	# git push -f
 
 update-handlers:
@@ -123,7 +123,7 @@ update-handlers:
 	go generate
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
-	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
+	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go test
 	# git push -f
 
 update-set-prototypes:
@@ -135,7 +135,7 @@ update-set-prototypes:
 	go generate
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
-	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
+	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go test
 	# git push -f
 
 update-readme:
@@ -147,9 +147,9 @@ update-readme:
 	go generate
 	git diff --exit-code
 	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go vet
-	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
+	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go test
 	# git push -f
 
 .PHONY: test
 test:
-	CC=clang CXX=clang++ CGO_CXXFLAGS=-nostdinc++ go test
+	CC=clang CXX=clang++ CGO_CXXFLAGS="-nostdinc++ -Werror" go test
