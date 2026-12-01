@@ -1,5 +1,29 @@
 # Execute JavaScript from Go
 
+> [!WARNING]
+>
+> Do not base work off this fork; it will be rebased. Base work off tommie's
+> fork.
+
+This is a fork of https://github.com/tommie/v8go, which is a fork of
+https://github.com/rogchap/v8go at v0.9.0.
+
+The purpose of this add support for features in v8 that are not yet accessible
+in v8go, but required for [Gost-DOM](https://github.com/gost-dom/browser)
+
+Features added here (some may have been merged to tommie's branch already)
+- Support for
+  - `FunctionTemplate::Inherit`
+  - `FunctionTemplate::InstanceTemplate()` 
+  - `FunctionTemplate::PrototypeTemplate()`
+  - `Object::SetPrototype` / `Object::GetPrototype`
+  - `ObjectTemplate::SetAccessorProperty`
+- Store pointers or cgo handles as `external` values on a v8 object.
+
+Original readme from tommie/v8go follows
+
+---
+
 <a href="https://github.com/tommie/v8go/releases"><img src="https://img.shields.io/github/v/release/tommie/v8go" alt="Github release"></a>
 [![Go Reference](https://pkg.go.dev/badge/github.com/tommie/v8go.svg)](https://pkg.go.dev/github.com/tommie/v8go)
 [![Test](https://github.com/tommie/v8go/actions/workflows/test.yml/badge.svg)](https://github.com/tommie/v8go/actions/workflows/test.yml)
