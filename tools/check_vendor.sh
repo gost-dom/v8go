@@ -21,13 +21,13 @@ module example.com/vendortest
 
 go 1.19
 
-require github.com/tommie/v8go v0.0.0
+require github.com/gost-dom/v8go v0.0.0
 
-replace github.com/tommie/v8go => $src
+replace github.com/gost-dom/v8go => $src
 EOF
 for dir in "$src"/deps/*_*/; do
-	[ -f "$dir/go.mod" ] || continue
-	echo "replace github.com/tommie/v8go/deps/$(basename "$dir") => $dir" >>go.mod
+    [ -f "$dir/go.mod" ] || continue
+    echo "replace github.com/gost-dom/v8go/deps/$(basename "$dir") => $dir" >>go.mod
 done
 
 cat >main.go <<'EOF'
@@ -36,7 +36,7 @@ package main
 import (
 	"fmt"
 
-	v8 "github.com/tommie/v8go"
+	v8 "github.com/gost-dom/v8go"
 )
 
 func main() {
@@ -57,15 +57,15 @@ go mod vendor
 
 # Fail early with a clear message, rather than a compiler error.
 for f in deps/include/v8-template.h deps/include/cppgc/internal/api-constants.h deps/include_libcxx/vector deps/include_libcxx/__config_site deps/include_libcxxabi/cxxabi.h; do
-	if [ ! -f "vendor/github.com/tommie/v8go/$f" ]; then
-		echo "$f was not vendored" >&2
-		exit 1
-	fi
+    if [ ! -f "vendor/github.com/gost-dom/v8go/$f" ]; then
+        echo "$f was not vendored" >&2
+        exit 1
+    fi
 done
 
 out=$(go run -mod=vendor .)
 if [ "$out" != 7 ]; then
-	echo "unexpected output: $out" >&2
-	exit 1
+    echo "unexpected output: $out" >&2
+    exit 1
 fi
 echo "vendored build OK"
